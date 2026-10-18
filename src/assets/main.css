@@ -24,6 +24,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    min-height: 100%;
+    overflow-x: hidden;
   }
 
   body {
