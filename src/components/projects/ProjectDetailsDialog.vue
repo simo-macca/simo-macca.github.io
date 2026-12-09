@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useClipboard } from '@vueuse/core'
 import { Check, Link2, X } from '@lucide/vue'
+import InProgressBadge from '@/components/projects/InProgressBadge.vue'
 import ProjectBadge from '@/components/projects/ProjectBadge.vue'
 import ProjectLinks from '@/components/projects/ProjectLinks.vue'
 import { useLanguageStore } from '@/stores/language.js'
@@ -83,7 +84,10 @@ function copyLink() {
           <component :is="displayed.icon" class="h-6 w-6" />
         </span>
         <div class="min-w-0 flex-1">
-          <p class="eyebrow text-2xs tracking-widest">{{ displayed.domain }}</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="eyebrow text-2xs tracking-widest">{{ displayed.domain }}</p>
+            <InProgressBadge v-if="displayed.inProgress" />
+          </div>
           <h2
             :id="`dialog-title-${displayed.id}`"
             class="mt-1 text-2xl font-semibold tracking-tight text-balance text-slate-900 sm:text-3xl dark:text-mist-100"
@@ -133,7 +137,7 @@ function copyLink() {
 
         <section v-if="displayed.highlights?.length">
           <h3 class="mb-3 eyebrow text-2xs text-slate-400! dark:text-mist-400!">
-            {{ t.highlightsTitle }}
+            {{ displayed.inProgress ? t.highlightsTitleInProgress : t.highlightsTitle }}
           </h3>
           <ul class="grid gap-2.5 sm:grid-cols-2">
             <li

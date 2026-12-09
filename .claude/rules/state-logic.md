@@ -51,6 +51,7 @@ Applies to `src/stores/**`, `src/data/**` and `src/i18n/**`.
   category: 'personal' | 'university' | 'thesis',
   icon: LucideIcon,                   // card and dialog icon
   isFlagship: false,                  // gradient frame, "Featured" badge, full-width card
+  inProgress: true,                   // optional: "In progress" badge, highlights titled "Done so far"
   title: 'Name' | { en, it },
   domain: { en, it },                 // short area badge, e.g. "SAT Encoding & Planning"
   role: { en, it },                   // "<role> · <team size>", e.g. "Back-end lead · team of 2"
