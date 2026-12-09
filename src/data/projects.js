@@ -1,4 +1,4 @@
-import { Binary, Bot, Dices, Gamepad2, GraduationCap, Search, Ship } from '@lucide/vue'
+import { Binary, Bot, Dices, Gamepad2, GraduationCap, Search, Ship, TrainFront } from '@lucide/vue'
 
 /**
  * Projects and research, in display order.
@@ -8,6 +8,7 @@ import { Binary, Bot, Dices, Gamepad2, GraduationCap, Search, Ship } from '@luci
  * - `category`   'personal' | 'university' | 'thesis' (filter + context badge)
  * - `icon`       Lucide component shown in the card header
  * - `isFlagship` highlights the card
+ * - `inProgress` optional, marks unfinished work with an "In progress" badge
  * - `title`, `domain`, `role`, `context`, `summary`, `challenge`, `approach`: `{ en, it }` or string
  * - `highlights` short, factual results (array of `{ en, it }`)
  * - `tags`       technologies (strings or `{ en, it }`)
@@ -62,6 +63,52 @@ export const projects = Object.freeze([
     links: {
       github: 'https://github.com/simo-macca/pandoras-box-app',
       demo: 'https://pandoras-box-app.netlify.app/',
+      pdf: null,
+    },
+  },
+  {
+    id: 'swiss-train-delays',
+    category: 'personal',
+    icon: TrainFront,
+    isFlagship: false,
+    inProgress: true,
+    title: 'Swiss Train Delays',
+    domain: {
+      en: 'Data Pipeline & Delay Prediction',
+      it: 'Pipeline di Dati & Previsione dei Ritardi',
+    },
+    role: { en: 'Solo developer', it: 'Sviluppatore unico' },
+    context: { en: 'Personal project · 2026', it: 'Progetto personale · 2026' },
+    summary: {
+      en: 'Predicting train delays in the Zurich S-Bahn area from Swiss open data: the actual times of every train, joined with the weather of the hour.',
+      it: 'Previsione dei ritardi dei treni della S-Bahn di Zurigo a partire da open data svizzeri: gli orari effettivi di ogni treno, uniti al meteo dell’ora.',
+    },
+    challenge: {
+      en: 'opentransportdata.swiss publishes the scheduled and actual times of every public transport stop in Switzerland as one CSV of up to about 690 MB per day, in local time and covering the whole country. Before any model, the history has to be downloaded reliably, cut down to the Zurich S-Bahn, labelled and matched with MeteoSwiss weather data from a separate source.',
+      it: 'opentransportdata.swiss pubblica gli orari previsti ed effettivi di ogni fermata del trasporto pubblico svizzero in un CSV fino a circa 690 MB al giorno, in ora locale e per tutto il paese. Prima di qualsiasi modello, lo storico va scaricato in modo affidabile, ridotto alla S-Bahn di Zurigo, etichettato e abbinato ai dati meteo di MeteoSwiss, che arrivano da un’altra fonte.',
+    },
+    approach: {
+      en: 'A Python 3.14 package managed with uv and driven by a Typer CLI. Days are read from the monthly archive with HTTP range requests (or from the dataset page for recent days), with httpx and tenacity retries. Lazy Polars queries keep the S-Bahn trains that call in the city of Zürich or at the airport, convert times to UTC and label each confirmed arrival as delayed at 3 minutes or more; every stop is then joined with the hourly weather of station Zürich / Fluntern into Parquet files. Ruff and pytest run in pre-commit hooks; GitHub Actions also runs pyright. The data pipeline is done; exploring the data and defining the prediction problem come next, then the model.',
+      it: 'Un pacchetto Python 3.14 gestito con uv e comandato da una CLI Typer. I giorni vengono letti dall’archivio mensile con richieste HTTP range (o dalla pagina del dataset per i giorni recenti), con httpx e tentativi ripetuti tramite tenacity. Query Polars lazy tengono i treni S-Bahn che fermano nella città di Zurigo o all’aeroporto, convertono gli orari in UTC ed etichettano ogni arrivo confermato come in ritardo da 3 minuti in su; ogni fermata viene poi unita al meteo orario della stazione Zürich / Fluntern in file Parquet. Ruff e pytest girano negli hook pre-commit; GitHub Actions esegue anche pyright. La pipeline dei dati è completa; seguono l’esplorazione dei dati e la definizione del problema di previsione, poi il modello.',
+    },
+    highlights: [
+      {
+        en: 'Every Zurich S-Bahn train since 13 July 2025, with hourly weather since 2020',
+        it: 'Ogni treno della S-Bahn di Zurigo dal 13 luglio 2025, con meteo orario dal 2020',
+      },
+      {
+        en: 'Incremental runs: a second run only fetches what is new',
+        it: 'Esecuzioni incrementali: ogni nuova esecuzione scarica solo ciò che manca',
+      },
+      {
+        en: 'Tests never touch the network; CI requires 90% coverage',
+        it: 'I test non usano mai la rete; la CI richiede il 90% di copertura',
+      },
+    ],
+    tags: ['Python 3.14', 'Polars', 'uv', 'Typer', 'httpx', 'Parquet', 'pytest', 'pyright'],
+    links: {
+      github: 'https://github.com/simo-macca/swiss-train-delays',
+      demo: null,
       pdf: null,
     },
   },

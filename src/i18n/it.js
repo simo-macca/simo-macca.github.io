@@ -132,6 +132,7 @@ export default {
       thesis: 'Tesi',
     },
     flagshipBadge: 'In evidenza',
+    inProgressBadge: 'In corso',
     contextBadges: {
       personal: 'Progetto personale',
       university: 'Progetto universitario',
@@ -148,6 +149,7 @@ export default {
     challengeTitle: 'La sfida',
     approachTitle: 'Approccio & architettura',
     highlightsTitle: 'Risultati chiave',
+    highlightsTitleInProgress: 'Fatto finora',
     stackTitle: 'Tecnologie',
     moreTags: 'altre',
     sourceCode: 'Codice',

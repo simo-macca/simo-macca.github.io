@@ -2,6 +2,11 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-09: Work-in-progress projects
+
+- Projects can set `inProgress: true` (`src/data/projects.js`): the card and the dialog show an "In progress" badge (`InProgressBadge.vue`) and the highlights are titled "Done so far" instead of "Key results", so unfinished work is not presented as finished.
+- First use: `swiss-train-delays`, placed second, after the flagship. Facts taken from its README and code on this date; update the entry as the project reaches new steps (exploration, model).
+
 ## 2026-11-25: Agent instructions moved to Claude Code layout
 
 - `AGENTS.md` → `CLAUDE.md`; `.agents/rules/` → `.claude/rules/` (`paths:` frontmatter); architecture section → `.claude/context/overview.md`.

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { ArrowRight, Check, Star } from '@lucide/vue'
+import InProgressBadge from '@/components/projects/InProgressBadge.vue'
 import ProjectBadge from '@/components/projects/ProjectBadge.vue'
 import ProjectLinks from '@/components/projects/ProjectLinks.vue'
 import { useSpotlight } from '@/composables/useSpotlight.js'
@@ -90,6 +91,7 @@ const onCardClick = (event) => {
                 <Star class="h-3 w-3 fill-current" aria-hidden="true" />
                 {{ t.flagshipBadge }}
               </span>
+              <InProgressBadge v-if="project.inProgress" />
               <span class="text-xs font-medium text-slate-500 dark:text-mist-400">
                 {{ t.contextBadges[project.category] }}
               </span>
@@ -124,7 +126,7 @@ const onCardClick = (event) => {
         <!-- Flagship only: key results preview -->
         <div v-if="project.isFlagship && previewHighlights.length" class="hidden lg:block">
           <p class="mb-4 eyebrow text-2xs text-slate-400! dark:text-mist-400!">
-            {{ t.highlightsTitle }}
+            {{ project.inProgress ? t.highlightsTitleInProgress : t.highlightsTitle }}
           </p>
           <ul class="space-y-3">
             <li
