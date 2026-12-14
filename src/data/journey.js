@@ -35,8 +35,8 @@ export const journey = Object.freeze([
     icon: GraduationCap,
     period: { en: 'Sep 2023 – Jun 2026', it: 'Set 2023 – Giu 2026' },
     title: {
-      en: 'BSc in Informatics · magna cum laude',
-      it: 'Laurea in Informatica · magna cum laude',
+      en: 'BSc in Informatics',
+      it: 'Laurea in Informatica',
     },
     organization: {
       en: 'Università della Svizzera italiana (USI)',

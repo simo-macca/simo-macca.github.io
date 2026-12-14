@@ -51,7 +51,7 @@ export default {
       ', specialising in Data Management & Machine Intelligence. I build data pipelines, analysis tools and full-stack applications, from static analysis over 100,000+ student code runs to offline-first web apps used at the game table.',
     ],
     profileAlt: 'Portrait of Simone Maccario',
-    photoBadgeTitle: 'BSc magna cum laude',
+    photoBadgeTitle: 'BSc graduate',
     photoBadgeSubtitle: 'Informatics · USI Lugano',
     exploreProjects: 'View my work',
     getInTouch: 'Get in touch',
@@ -85,7 +85,7 @@ export default {
         '. I am interested in how data is stored, processed and turned into decisions, and in the software that makes this reliable.',
       ],
       [
-        'I graduated magna cum laude in Informatics at USI Lugano. For my Bachelor’s thesis I built an analytics pipeline that reconstructs learner sessions from PostgreSQL telemetry and runs static analysis on more than 100,000 code executions. As a ',
+        'I graduated in Informatics at USI Lugano. For my Bachelor’s thesis I built an analytics pipeline that reconstructs learner sessions from PostgreSQL telemetry and runs static analysis on more than 100,000 code executions. As a ',
         { strong: 'Data Engineering Intern at Brightside Capital' },
         ', I automated the import and validation of banking data from AWS.',
       ],

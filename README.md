@@ -5,7 +5,7 @@
 **Data systems & software engineering**
 
 MSc Computer Science student at **ETH Zurich** (Data Management & Machine Intelligence)
-BSc in Informatics, **USI Lugano**, magna cum laude
+BSc in Informatics, **USI Lugano**
 
 ### [simo-macca.github.io](https://simo-macca.github.io)
 

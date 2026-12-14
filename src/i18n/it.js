@@ -47,7 +47,7 @@ export default {
       ', con specializzazione in Data Management & Machine Intelligence. Sviluppo pipeline di dati, strumenti di analisi e applicazioni full-stack: dall’analisi statica di oltre 100.000 esecuzioni di codice di studenti alle web app offline-first usate al tavolo da gioco.',
     ],
     profileAlt: 'Ritratto di Simone Maccario',
-    photoBadgeTitle: 'Laurea magna cum laude',
+    photoBadgeTitle: 'Laurea triennale',
     photoBadgeSubtitle: 'Informatica · USI Lugano',
     exploreProjects: 'Guarda i progetti',
     getInTouch: 'Contattami',
@@ -81,7 +81,7 @@ export default {
         '. Mi interessa come i dati vengono memorizzati, elaborati e trasformati in decisioni, e il software che rende tutto questo affidabile.',
       ],
       [
-        'Mi sono laureato magna cum laude in Informatica all’USI di Lugano. Per la tesi triennale ho sviluppato una pipeline di analisi che ricostruisce le sessioni degli utenti dalla telemetria PostgreSQL ed esegue l’analisi statica su oltre 100.000 esecuzioni di codice. Come ',
+        'Mi sono laureato in Informatica all’USI di Lugano. Per la tesi triennale ho sviluppato una pipeline di analisi che ricostruisce le sessioni degli utenti dalla telemetria PostgreSQL ed esegue l’analisi statica su oltre 100.000 esecuzioni di codice. Come ',
         { strong: 'Data Engineering Intern presso Brightside Capital' },
         ' ho automatizzato l’importazione e la validazione di dati bancari da AWS.',
       ],
