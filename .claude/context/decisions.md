@@ -2,6 +2,13 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: Dependabot majors grouped by family
+
+- `.github/dependabot.yml` follows the setup of `pandoras-box-app`, at the user's request. The weekly schedule and the `npm-minor-and-patch` and `actions` groups were already there.
+- Major versions share a pull request only for packages that must match: `vite`, `eslint` and `oxlint` through peer dependencies (`eslint-plugin-oxlint` requires the same minor version of `oxlint`), `tailwindcss` because `@tailwindcss/vite` depends on its exact version. Other majors come alone.
+- Commit messages are fixed to `chore(deps): …` / `chore(deps-dev): …`.
+- No `ignore` entries: every direct package's latest version was compatible with the others on this date.
+
 ## 2026-12-14: "magna cum laude" removed, share image has a source file
 
 - The BSc is stated without honours everywhere (README, hero photo badge "BSc graduate" / "Laurea triennale", About text, journey entry), at the user's request.

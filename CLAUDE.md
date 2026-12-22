@@ -43,4 +43,4 @@ The pre-commit hook runs lint-staged (`oxlint --fix`, `eslint --fix`, `prettier 
 
 ## CI/CD
 
-`.github/workflows/deploy.yml` runs `npm run check` (lint, format check, build) on every push and pull request to `main`, then deploys `dist/` to GitHub Pages for pushes to `main` only. The contact form keys (`VITE_WEB3FORMS_KEY`, `VITE_HCAPTCHA_SITEKEY`) are repository secrets; never commit them. `.github/dependabot.yml` keeps npm packages and Actions up to date.
+`.github/workflows/deploy.yml` runs `npm run check` (lint, format check, build) on every push and pull request to `main`, then deploys `dist/` to GitHub Pages for pushes to `main` only. The contact form keys (`VITE_WEB3FORMS_KEY`, `VITE_HCAPTCHA_SITEKEY`) are repository secrets; never commit them. `.github/dependabot.yml` opens weekly update pull requests: for npm, one for all minor and patch versions and separate ones for majors (grouped only for packages that must move together); for Actions, one for everything.
