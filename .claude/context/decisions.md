@@ -2,6 +2,11 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: Node.js minimum raised to 22.22.2
+
+- `engines.node` in `package.json` goes from `^20.19.0 || >=22.12.0` to `^22.22.2 || ^24.15.0 || >=26.0.0`, approved by the user.
+- It is the range of `npm-run-all2` 9.1.0, the strictest direct package; `lint-staged` 17.7.0 (`>=22.22.1`) and `@vueuse/core` 15.1.0 (`>=22`) had also dropped Node.js 20. CI runs Node.js 22 (22.24.0 on this date).
+
 ## 2026-12-22: Dependabot majors grouped by family
 
 - `.github/dependabot.yml` follows the setup of `pandoras-box-app`, at the user's request. The weekly schedule and the `npm-minor-and-patch` and `actions` groups were already there.
