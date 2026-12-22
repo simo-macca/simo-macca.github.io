@@ -1,19 +1,38 @@
-# Weekly, grouped dependency updates for npm packages and GitHub Actions.
+# Weekly pull requests for the packages named in package.json (with their
+# package-lock.json entries) and for the GitHub Actions. Indirect packages in the
+# lockfile only get security updates, which are enabled in the repository settings
+# and don't wait for this schedule.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
+      # Small updates arrive together; a package joins the first group it matches.
       npm-minor-and-patch:
         update-types: [minor, patch]
+      # Major versions of packages that must move together; other majors come alone.
+      vite:
+        patterns: [vite, '@vitejs/*', vite-plugin-vue-devtools]
+      eslint:
+        patterns: [eslint, '@eslint/*']
+      oxlint:
+        patterns: [oxlint, eslint-plugin-oxlint]
+      tailwindcss:
+        patterns: [tailwindcss, '@tailwindcss/*']
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
       actions:
         patterns: ['*']
