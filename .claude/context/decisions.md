@@ -2,6 +2,12 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: Dependabot monthly, not weekly
+
+- `schedule.interval` in `.github/dependabot.yml` goes from `weekly` to `monthly` for npm and GitHub Actions, at the user's request (reason not given). Runs come on the first day of the month.
+- Groups, commit messages and the pull request limit are unchanged. Security updates don't wait for the schedule.
+- Replaces the weekly schedule mentioned in [Dependabot majors grouped by family](#2026-12-22-dependabot-majors-grouped-by-family).
+
 ## 2026-12-22: Node.js minimum raised to 22.22.2
 
 - `engines.node` in `package.json` goes from `^20.19.0 || >=22.12.0` to `^22.22.2 || ^24.15.0 || >=26.0.0`, approved by the user.
@@ -13,6 +19,7 @@ Newest first. One entry per significant change or decision.
 - Major versions share a pull request only for packages that must match: `vite`, `eslint` and `oxlint` through peer dependencies (`eslint-plugin-oxlint` requires the same minor version of `oxlint`), `tailwindcss` because `@tailwindcss/vite` depends on its exact version. Other majors come alone.
 - Commit messages are fixed to `chore(deps): …` / `chore(deps-dev): …`.
 - No `ignore` entries: every direct package's latest version was compatible with the others on this date.
+- Weekly schedule replaced on 2026-12-22 by [Dependabot monthly, not weekly](#2026-12-22-dependabot-monthly-not-weekly).
 
 ## 2026-12-14: "magna cum laude" removed, share image has a source file
 
