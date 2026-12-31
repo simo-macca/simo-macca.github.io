@@ -2,6 +2,12 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-31: AGENTS.md removed, Claude only
+
+- `AGENTS.md`, the one-line pointer to `CLAUDE.md`, was deleted by the user on 2026-12-30 (`3604fb8`): this is a personal project and only Claude is used on it, so a file for other AI tools makes no sense.
+- Agent instructions live only in `CLAUDE.md` and `.claude/`.
+- Replaces the pointer kept in [Agent instructions moved to Claude Code layout](#2026-11-25-agent-instructions-moved-to-claude-code-layout).
+
 ## 2026-12-22: Dependabot monthly, not weekly
 
 - `schedule.interval` in `.github/dependabot.yml` goes from `weekly` to `monthly` for npm and GitHub Actions, at the user's request (reason not given). Runs come on the first day of the month.
@@ -39,3 +45,4 @@ Newest first. One entry per significant change or decision.
 - `.claude/` is now tracked by git (removed from `.git/info/exclude`).
 - `AGENTS.md` kept as a one-line pointer for other AI tools. Originals backed up in `~/dev/agent-config-backup-2026-11-25/`.
 - Schema comment in `src/data/projects.js` now points to `.claude/rules/state-logic.md`.
+- `AGENTS.md` pointer replaced on 2026-12-31 by [AGENTS.md removed, Claude only](#2026-12-31-agentsmd-removed-claude-only).
